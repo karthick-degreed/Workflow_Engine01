@@ -1,20 +1,155 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-  <title>Spoon-Knife</title>
-  <LINK href="styles.css" rel="stylesheet" type="text/css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowForge — Workflow Builder Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet" type="text/css" />
 </head>
-
 <body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Workflow navigation">
+      <a class="brand" href="#top" aria-label="FlowForge home">
+        <span class="brand-mark">FF</span>
+        <span>
+          <strong>FlowForge</strong>
+          <small>Automation Studio</small>
+        </span>
+      </a>
 
-<img src="forkit.gif" id="octocat" alt="" />
+      <nav class="nav-list" aria-label="Primary">
+        <a class="active" href="#builder">Builder</a>
+        <a href="#runtime">Runtime</a>
+        <a href="#observability">History</a>
+        <a href="#architecture">Architecture</a>
+      </nav>
 
-<!-- Feel free to change this text here -->
-<p>
-  Fork me? Fork you, @octocat!
-</p>
+      <div class="run-card">
+        <p>Latest run</p>
+        <strong>Succeeded</strong>
+        <span>2.4s · 6 nodes · v3</span>
+      </div>
+    </aside>
 
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Low-code workflow automation</div>
+          <h1>Design, version, and run backend workflows with production-grade confidence.</h1>
+          <p>
+            FlowForge combines a best-in-class visual canvas, flexible node system, observable runtime,
+            and secure operations model for teams building automations that need to scale.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#builder">Open builder preview</a>
+            <a class="button secondary" href="#architecture">Review architecture</a>
+          </div>
+          <dl class="metrics" aria-label="Platform highlights">
+            <div><dt>99.9%</dt><dd>uptime target</dd></div>
+            <div><dt>DAG</dt><dd>parallel execution</dd></div>
+            <div><dt>v∞</dt><dd>immutable versions</dd></div>
+          </dl>
+        </div>
+
+        <div class="workflow-preview" id="builder" aria-label="Workflow builder preview">
+          <div class="canvas-toolbar">
+            <span>Customer onboarding</span>
+            <div>
+              <button>Undo</button>
+              <button>Auto layout</button>
+              <button class="publish">Publish v4</button>
+            </div>
+          </div>
+          <div class="canvas-grid">
+            <section class="palette" aria-label="Node palette">
+              <label for="node-search">Node palette</label>
+              <input id="node-search" type="search" value="http" aria-label="Search nodes" />
+              <button>HTTP Request</button>
+              <button>If / Switch</button>
+              <button>Transform</button>
+              <button>Delay</button>
+              <button>Email</button>
+            </section>
+
+            <section class="canvas" aria-label="Workflow canvas">
+              <div class="node trigger" style="--x: 7%; --y: 10%;">
+                <span>Webhook</span>
+                <strong>New signup</strong>
+              </div>
+              <div class="connector c1"></div>
+              <div class="node http" style="--x: 34%; --y: 10%;">
+                <span>HTTP</span>
+                <strong>Enrich profile</strong>
+              </div>
+              <div class="connector c2"></div>
+              <div class="node transform" style="--x: 60%; --y: 10%;">
+                <span>Transform</span>
+                <strong>Map fields</strong>
+              </div>
+              <div class="connector c3"></div>
+              <div class="node if" style="--x: 34%; --y: 55%;">
+                <span>If</span>
+                <strong>Plan is paid?</strong>
+              </div>
+              <div class="branch b1"></div>
+              <div class="branch b2"></div>
+              <div class="node success" style="--x: 7%; --y: 78%;">
+                <span>Email</span>
+                <strong>Welcome sequence</strong>
+              </div>
+              <div class="node alert" style="--x: 60%; --y: 78%;">
+                <span>Slack</span>
+                <strong>Sales alert</strong>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="runtime">
+        <div class="section-heading">
+          <span class="eyebrow">Execution engine</span>
+          <h2>Reliable orchestration for real business logic.</h2>
+          <p>Sequential, parallel, conditional, delayed, retryable, cancellable, and resumable runs are first-class platform primitives.</p>
+        </div>
+        <div class="feature-grid">
+          <article><h3>Flexible graph runtime</h3><p>Execute DAGs with conditional branches, loops, delays, and idempotent step tracking.</p></article>
+          <article><h3>Extensible node SDK</h3><p>Ship built-ins for HTTP, data transforms, logic, notifications, databases, and AI while keeping custom nodes pluggable.</p></article>
+          <article><h3>Safe expressions</h3><p>Resolve variables, secrets, previous outputs, math, strings, and dates through a CEL-inspired expression layer.</p></article>
+          <article><h3>Operational controls</h3><p>Per-node retries, backoff, timeout, cancellation, and max-duration policies keep workflows predictable.</p></article>
+        </div>
+      </section>
+
+      <section class="section observability" id="observability">
+        <div>
+          <span class="eyebrow">Observable by default</span>
+          <h2>Every run tells a complete story.</h2>
+          <p>Execution history captures inputs, outputs, logs, durations, trigger metadata, errors, and version references so teams can debug quickly.</p>
+        </div>
+        <div class="run-table" role="table" aria-label="Execution history sample">
+          <div role="row"><span>Execution</span><span>Status</span><span>Duration</span><span>Trigger</span></div>
+          <div role="row"><span>#1042</span><strong class="ok">Succeeded</strong><span>2.4s</span><span>Webhook</span></div>
+          <div role="row"><span>#1041</span><strong class="retry">Retrying</strong><span>31s</span><span>Cron</span></div>
+          <div role="row"><span>#1040</span><strong class="fail">Failed</strong><span>8.8s</span><span>API</span></div>
+        </div>
+      </section>
+
+      <section class="section architecture" id="architecture">
+        <div class="section-heading">
+          <span class="eyebrow">MVP architecture</span>
+          <h2>Designed for speed now and scale later.</h2>
+        </div>
+        <div class="stack-grid">
+          <article><span>Frontend</span><strong>React 19 + Vite</strong><p>React Flow canvas, Zustand state, shadcn/Radix UI, Monaco editing.</p></article>
+          <article><span>Backend</span><strong>NestJS API</strong><p>Modular services for workflows, versions, executions, schedules, and secrets.</p></article>
+          <article><span>Runtime</span><strong>BullMQ + Redis</strong><p>Queued execution, scheduled jobs, retries, delay queues, and worker scaling.</p></article>
+          <article><span>Persistence</span><strong>PostgreSQL + Prisma</strong><p>Immutable workflow versions, execution steps, credentials, and audit-ready metadata.</p></article>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
